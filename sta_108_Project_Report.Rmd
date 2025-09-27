@@ -1,0 +1,1205 @@
+---
+title: "Regression Analysis on Length of Stay In Hospital"
+author: "Margaret Xi, Dustin Nghiem"
+date: "STA 108"
+output:
+  pdf_document: default
+  word_document: default
+---
+\newpage
+|       The goal of this project is to compare simple linear models to create one that best predicts and explains the length of a patient's hospital stay. There are 3 possible explanatory variables in the SENIC data that have a relationship with the length of hospital stay in days: infection probability in percent, the percentage out of 35 facilities provided by the hospital, and the routine chest x-ray ratio between patients without versus with symptoms of pneumonia. We will use the simple linear regression model, specifically the normal error linear regression model with one predictor. The assumptions of the linear model will be analyzed throughout the project. All code used to conduct the analysis is in the appendix at the end of the report.
+|       To assess the relationship between the length of hospital and the variables in the data, we constructed scatter plots between the length of hospital stay and each of the three possible variables. In Figures 2.1, 2.2, and 2.3, length of hospital stay displays a moderately strong positive linear association with infection probability, percentage of facilities provided, and x-ray ratio. The correlation between length of hospital stay and infection probability is estimated to be 0.5334438. The correlation between the length of hospital stay and facilities provided is estimated to be 0.3555379. The correlation between the length of hospital stay and the x-ray ratio is estimated to be 0.3824819. These estimates are displayed in Figure 2.4. According to Figures 2.5 and 2.16, the distribution of hospital stay seems to be left-skewed due to the presence of 3 outliers. Figure 2.14 displays the outlier range to be between 5.145 and 13.665 days with Figure 2.15 showing that the outlier values are 19.56, 13.95, and 17.94. The observed values of hospital stay range from 6.7 to 19.56, with a mean of 9.648 and median of 9.42. The 1st quartile value is 8.34 and the 3rd quartile value is 10.47 [Figure 2.9]. In Figures 2.6 and 2.17, the distribution of infection probability appears to be normal with the presence of 6 outliers. The calculated outlier range for infection probability is between 1.45 and 7.45 as shown in Figure 2.14. According to Figure 2.15, the outlier values are 7.7, 1.3, 7.6, 7.8, 1.3, and 1.4. The observed values of infection probability range from 1.3 to 7.8, with a mean of 4.355 and a median of 4.4. The 1st quartile value is 3.7 and the 3rd quartile value is 5.2 [Figure 2.10]. As for the percentage of facilities provided, Figures 2.7 and 2.18 show that the values are around normally or symmetrically distributed with no outliers. The distribution of the x-ray ratio also appears to be normally distributed with one outlier as shown by Figures 2.8 and 2.19. Due to redundancy, the outlier ranges and values for facility and X-ray will not be explained. They are presented in Figures 2.14 and 2.15 with their 5 number summaries displayed in Figures 2.11 and 2.12.  
+|       The linear model obtained from regressing hospital stay onto infection probability has an $R^2$ value of 0.2846[ Figure 3.1]. Figure 3.5 plots the fitted regression function onto the scatterplot between the two variables. The estimated $\sigma^2$ when using infection rate as a predictor variable is around 2.638[Figure 3.4]. When using the percentage of facilities provided as the predictor variable, the linear model has an $R^2$ of 0.1264 [Figure 3.2]. Figure 3.6 plots this fitted regression model onto the scatterplot between the two variables. The estimated $\sigma^2$ when using infection rate as a predictor variable is around 3.2206[Figure 3.4]. When using the X-ray ratio as the predictor variable, the linear model has an $R^2$ of 0.1463[Figure 3.3]. Figure 3.7 plots this fitted regression model onto the scatterplot between the two variables. The estimated $\sigma^2$ when using infection rate as a predictor variable is around 3.1473[Figure 3.4]. Because using infection probability as the predictor leads to a larger $R^2$, meaning the model is a better fit of the data, and a smaller $\sigma^2$ estimate, we proceed by using this variable to create the final model.
+|       To test the assumptions for a linear regression model, we performed model diagnostics using infection probability as the predictor. In Figure 4.1, the plot shows that the residuals are randomly fluctuating about zero, indicating a linear relationship between length of hospital stay and infection probability. It also identifies 3 residuals as outliers. Figure 4.2 displays the QQ plot of the residuals, illustrating a deviation from the $y=x$ line towards the tails, indicating a lack of normality in the errors. The histogram of residuals in Figure 4.6 shows that the distribution of the residuals appears to be right skewed, reinforcing the deviation from a normal distribution. The scale-location plot of the residuals in Figure 4.3 shows that the residuals tend to increase as the fitted values of the model increases. This conclusion is reinforced by Figures 4.7 and 4.8, with the plots of the residuals squared and absolute residuals against infection probability displaying an increasing pattern in the residuals as the predictor value increases. To further observe this issue, we conduct the Breusch Pagan test for constancy of variance. Figure 4.9 displays the $\chi^2$ test statistic of 4.8996 and a p-value of 0.02686. At the 0.05 significance level, we reject the null hypothesis. There is significant evidence that the variance of the error is not constant. The time sequence plot in Figure 4.5 displays the residuals randomly fluctuating about 0, indicating independence in the error terms. The leverage plot shown by Figure 4.4 shows outliers in the data are within the 0.5 bound and do not hold high leverage against the regression model. We can conclude that while outliers are present, they do not have a significant impact on the model. In Figures 4.10 and 4.11, we plotted the residuals against X-ray ratio and percent of facilities provided. Both of these plots present a systematic increase in the residuals as X-ray ratio and percent of facilities provided increases. Thus, these variables are important for explaining the variability in length of hospital stay. As such, the regression model using infection probability as the predictor has omitted important predictors. From the model diagnostics, the assumptions that have been violated are normality of errors, constancy of variance, the presence of outliers, and the omission of important predictor variables.
+|       Using infection probability as the predictor variable, the fitted regression model is $Y_j=6.3368+0.7604x_j$ with an $R^2$ value of 0.2846 [Figure 3.1]. The estimated value for the square root of MSE is 1.624044. The estimated $\beta_1$ value is 0.7604 and the estimated $\beta_0$ value is 6.3368. Additionally, the estimated standard error for $\beta_1$ is 0.1144 and the estimated standard error for $\beta_1$ is 0.5213. The 95% confidence interval for $\beta_1$ is (0.53371,0.9871) and the 95% confidence interval for $\beta_0$ is (5.3038,7.3698). Correspondingly, the t-statistic for a two-sided hypothesis test for $\beta_0$ is 12.156, with the p-value being around 1.7093e-32. The null hypothesis for the test for $\beta_0$ is $H_0: \beta_0 = 0$ and the alternative hypothesis is $H_a: \beta_0 \neq 0$. The t-statistic for a two-sided hypothesis test for $\beta_1$ is 6.645 with a p-value of 1.18e-09. The F-statistic for the ANOVA lack of fit test for $\beta_1$ is 44.15 with a corresponding p-value of 1.177e-09. The null hypothesis for both the t-test and ANOVA test for $\beta_1$ is $H_0: \beta_1 = 0$ and the alternative hypothesis is $H_a: \beta_1 \neq 0$. For the ANOVA test, we obtained an SSR of 116.45 with 1 degree of freedom, an SSE of 292.76 with 111 degrees of freedom, and an SSTO of 409.21 with 112 degrees of freedom. The corresponding MSR value and MSE value were 116.445 and 2.638. We also constructed 95% confidence intervals for the mean length of hospital stay and for the individual observation when infection probability is 5.6%. Using the regression model, we estimated the mean length of hospital stay to be 10.59504 days. The 95% confidence interval for the mean of expected length of hospital stay when infection probability is 5.6% is (10.1811,11.009) with an estimated standard error of 0.20892. The 95% confidence interval for the length of hospital stay when infection probability is 5.6% is (7.3504,13.83971) with an estimated standard error of 1.63743. These values are observed in Figure 5.1 and 5.2.
+|       The typical error made by the regression line for length of hospital stay is estimated to be 1.624044 days. For every 1 percent increase in infection probability, we estimate the mean length of hospital stay to increase by 0.7604 days. We are 95% confident that the true mean increase in length of hospital stay for each percent increase in infection probability is between 0.53371 and 0.9871 days. Because the confidence interval only includes positive values, there is a significant positive relationship. When infection probability is 0, we estimate the mean length of hospital stay to be 6.3368 days. We are 95% confident that the true mean length of hospital stay when infection probability is 0 is between 5.3038 and 7.3698 days. When infection probability is 5.6%, we are 95% confident that the true mean length of hospital stay is between 10.1811 and 11.009 days. We are 95% confident that the length of hospital stay when infection probability is 5.6% is between 7.3504 and 13.83971. Through the fitted regression model, we estimate the mean length of hospital stay when infection probability is 5.6% to be 10.59504 days. Under the t-distribution with 111 degrees of freedom centered about $\beta_0=0$, the observed estimate for $\beta_0$ is 12.156 standard deviations away from the null value. As such, there is a probability of 1.7093e-32 of observing a value as extreme as or more extreme than the estimate we obtained under the assumption that the null hypothesis is true. Therefore, we reject the null hypothesis at the 0.05 level and conclude that there is significant evidence that $\beta_0$ is not 0. Under the t distribution with 111 degrees of freedom centered about $\beta_1=0$, the observed estimate for $\beta_1$ is 6.645 standard deviations away from the null value. Under the ANOVA test and F distribution with degrees of freedom 1 and 111, the ratio between the variation explained by and the variation unexplained by the model is 44.15. As such, there is a probability of 1.18e-09 of observing a value as extreme as or more extreme than the estimate obtained from the data under the assumption that the null hypothesis is true. We reject the null hypothesis at the 0.05 level and conclude that there is strong evidence of a linear relationship between hospital stay and infection probability. The $R^2$ value is 0.2846. 28.46% of the variation in length of hospital stay is accounted for by infection probability in the fitted regression model.
+|       By substituting 3.7 for $x_j$ in our model, we estimate the average length of a patient's stay in a hospital when the infection rate is 3.7% to be 9.15028 days.
+|       To conclude, the SENIC data set provides three possible explanatory variables: infection probability, percent of facilities provided, and x-ray ratio. Each of these variables has linear relationship with length of hospital stay. Due to the presence of outliers, the length of hospital stay appears to be right-skewed. Upon regressing length of hospital stay onto infection probability, percent of facilities provided, and x-ray ratio, we observed that the best variable to use as the predictor for the simple linear regression model is infection probability, with the fitted model being $Y_j=6.3368+0.7604x_j$, providing the largest $R^2$ and the smallest $\sigma^2$ estimate. In performing model diagnostics, we found that a linear relationship between infection probability and length of hospital stay is present. The errors appear to be independent of one another. The fitted model departs from the assumptions of the linear regression model in normality of errors, constancy of variance, the presence of outliers, and omitted predictor variables. Various diagnostic plots demonstrate that the errors deviate from a normal distribution due to outliers. We also see the variance of errors tends to increase with infection probability. Through the t-test and ANOVA test, there is significant evidence of a linear relationship between length of hospital stay and infection probability. Additionally, the fitted model does a moderate job at accounting for the variation in the length of hospital stay. One limitation of our final model is that the model was developed including outliers, leading to violations of the assumptions for a linear regression model. The inclusion of outliers may lead to non-constancy of variance and lack of normality. Because the t-test and goodness of fit test rely on these assumptions, the presence of outliers may invalidate both tests, resulting in inaccurate conclusions.
+|       Next, our goal is to construct and analyze various linear models incorporating multiple predictor variables to create the best model based on ability to predict length of hospital stay through infection probability, percent of facilities provided, and x-ray ratio. We will be using the SENIC data for this part of the project as well, with the response variable being length of hospital stay and the potential explanatory variables being infection probability, percent of facilities provided, and routine chest x-ray ratio between patients without versus with symptoms of pneumonia. The model that we will use is the multiple linear regression model.
+|       The SENIC data set contains 4 variables, with length of hospital stay measured in days being the response variable. The remaining 3 variables, infection probability in percent, percentage out of 35 facilities provided, and x-ray ratio, are the potential explanatory variables. All of the variables in this data set are quantitative. Figures 10.4, 10.5, and 10.6 show that the 3 explanatory variables are roughly normally distributed. On the other hand, Figure 10.3 of the distribution of length of hospital stay seems to be right skewed due to the presence of outliers. These outliers will be identified and removed in the later portion of the report when we perform model diagnostics. As for the five number summaries of each variable, they are calculated in part 1 of the project in Figures 2.9, 2.10, 2.11, and 2.12. Figures 10.1 and 10.2 display the scatter plot matrix and correlation plots between the variables in the SENIC data, with the scatter plot matrix showing moderately strong linear relationships between length of hospital stay and each of the explanatory variables, infection probability, percent of facilities, and x-ray ratio. The correlation matrix [10.2] estimates the correlation between hospital stay and infection probability to be 0.53, the correlation between hospital stay and facilities provided to be 0.36, and the correlation between hospital stay and x-ray ratio to be 0.38. Furthermore, the scatter plot matrix and correlation plot shows that there appears to be positive linear relationships among the explanatory variables. Infection probability appears to be positively linearly related to facilities provided, with a correlation of 0.41 [10.1,10.2]. Additionally, infection probability has a positive linear association with x-ray ratio, with a correlation of 0.45 [10.1,10.2]. Finally, the relationship between facilities provided and x-ray ratio appears to be more scattered and uncorrelated, with a correlation of 0.11. As such, it appears that facility and x-ray ratio have less relation to each other. On the other hand, infection probability seems to have a somewhat prominent relationship with both facilities provided and x-ray ratio. These associations among the explanatory variables will become important to consider when developing the multiple regression model and will be analyzed when performing model diagnostics. 
+|       Our goal is to create the model that best predicts the length of hospital stay. The SENIC data set includes 3 potential predictors, meaning there are 8 possible regression models. We perform all subset selection, creating models for each subset and comparing the differing criterion values. Model 1 includes only $\beta_0$, model 2 uses infection probability as the predictor, model 3 uses facilities as the predictor, model 4 uses x-ray ratio as the predictor, model 5 uses infection probability and facilities as predictors, model 6 uses infection probability and x-ray ratio as predictors, model 7 uses facilities and x-ray ratio as predictors, and finally, model 8 uses all 3 variables as predictors. We first calculate the AIC value for each of the 8 models. The goal of the AIC method is to minimize prediction error, with the model with the smallest AIC value as the best fit. There are two models with the smallest criterion: models 3 and 8, both with AIC values of 429.7637[Figure 11.2]. Next we employ the cross-validation method. The model that minimizes CV is the best and provides better predictions. Model 8, which uses all 3 predictor variables, has the lowest CV value of 2.58312[Figure 11.3]. Thus, model 8 is the best model for predicting length of hospital stay. This is further reinforced by Mallow's CP criterion. The model producing the smallest CP value closest to the number of predictor variables indicates little to no bias. Model 8 produces the smallest CP value of 4 whose value is close to the 3 variables included in the model[Figure 11.4]. Not only does model 8 have the best predictive ability, it is also the most unbiased out of all subsets. We observe the adjusted $R^2$ values for each subset. The adjusted $R^2$  penalizes the inclusion of variables that don’t provide additional explanatory power to the response variable. Thus, the model with the largest adjusted $R^2$ value best  explains the relationship between the response and predictor variables. Model 8 has the highest adjusted $R^2$ value of 0.3181, indicating it is the model that best fits the data[Figure 11.1]. Thus, the multiple regression model using infection probability, percent of facilities provided, and x-ray ratio as the predictors is the best model for predicting length of hospital stay. The final model is $Y = 4.800882+0.528623X1+0.022736X2+0.019161X3$[Figure 11.5].
+|       We first perform model diagnostics on the data set with outliers. Plotting the residuals against fitted values displays mostly random scattering about 0, showing a linear relationship is present with outlier points associated with observations 47, 102, and 106[Figure 12.10]. Plotting the residuals against each predictor variable also shows a linear relationship is present between length of hospital stay and the 3 variables[Figure 12.14, 12.15, 12.16]. The QQ plot deviates for the y=x line, indicating a lack of normality in the error terms [Figure 12.11]. This is reinforced by Figure 12.18, a right skewed histogram of the residuals. The scale-location plot shows little pattern in the scattering of the points, even with the inclusion of outliers, so we can assume that variance is constant in the error terms [Figure 12.12]. This is further supported by carrying out the Breusch Pagan test, which results in a $\chi^2$ statistic of 4.1693 and p-value of 0.2437[Figure 12.19]. At most significance levels, we fail to reject the null hypothesis, concluding that variance is constant. According to Figure 12.13, there are no points in the data set that exceed the threshold for Cook's distance, indicating no highly influential points in the data through the Cook's distance criteria. Plotting the residuals in a time-sequence plot displays random scattering about 0, indicating independence of error terms [Figure 12.17]. The only assumption violated is normality of errors. To resolve this violation, we will identify outliers through various methods. First, we employ the studentized residual method with a threshold of t(0.975,109)=3.623912. By calculating the studentized residuals and filtering for values greater than the threshold, we obtained observations 47 and 112 as outliers [Figure 12.1]. Figure 12.7 displays observations 47 and 112 exceeding the threshold. Next, we calculated Cook's distance for each observation, using F(0.5,4,109)=0.8444174 as the threshold. In filtering for observations with cook's distance greater than the threshold, we obtained no influential points. However, by using 4/n=0.035 as the threshold, we obtained observations 47 and 112 as the influential points[Figure 12.2]. Figure 12.6 supports this conclusion by plotting Cook's distance for each observation, indicating observations 47 and 112 exceed the threshold. We then calculated the DFBETAS for each $\beta$ in the model for each row using 0.19 as the threshold. By filtering for DFBETAS exceeding the threshold, we retained 16 observations as influential points[Figures 12.3,12.4]. However, upon observing Figure 12.5, only observations 1, 4, 26, 33, 47, 81, 83, 104, 106, and 112 significantly exceed the threshold, making these observations highly influential. When using the hat values and 0.071 as the threshold, we obtained 8 high leverage points[Figure 12.8]. By using the difference of fit values with a threshold of 1, we observe observation 47 as a high leverage point[Figure 12.9]. When considering whether or not to remove high leverage points, we observe if they are associated with outliers or influential points. Only observation 47 appears to be associated with influential points. As such, this observation will be removed. The final outliers that are to be removed from the data set are shown in Figure 12.20. We now perform model diagnostics again. Plotting the residuals against fitted values indicates random scattering about zero with no significant outlier value, indicating the presence of a linear relationship[Figure 12.21]. Plotting the residuals against each predictor indicates a linear relationship through random scattering about 0[Figure 12.25,12.26,12.27].The QQ plot shows the points mainly adhere to the y=x line, showing normality of errors[Figure 12.22]. Figure 12.28 displays a relatively symmetric histogram of the residuals, also implying normality of errors. The time sequence plot shows random scattering of the residuals indicating independence of errors[Figure 12.29]. The scale-location plot displays a random pattern in the points. As such, we can conclude constant variance[Figure 12.23]. Through the Breusch Pagan test, we obtain a test statistic of 4.9325 with a p-value of 0.1768. We fail to reject the null hypothesis, concluding constant variance[Figure 12.30]. Finally, the leverage plot indicated no observations exceeding the threshold for Cook's distance, indicating no highly influential points are present[Figure 12.24]. All assumptions for the linear regression model are now satisfied. With the use of 3 variables in our regression model, multicollinearity must be tested. We calculated the VIF values associated with each predictor, resulting in the values 1.512595, 1.232423, and 1.254145 associated correspondingly with infection probability, facility, and x-ray ratio[Figure 12.31]. All values are close to 1, so multicollinearity isn't an issue and remedial measures aren't needed.
+|       Our final using the data excluding outliers is $Y=5.464528+0.427619X1+0.020565X2+0.015667X3$ with an $R^2$ of 0.4083 and adjusted $R^2$ of 0.3904. 40.83% of the variation in length of hospital stay is accounted for by the regression model. The typical error made by the model in predicting length of hospital stay is around 1.093 days. The estimated value of $\beta_0$ is 5.46453 with a standard error estimate of 0.57544. The average stay at a hospital when infection probability, percent of facilities provided, and routine x-ray ratio are 0 is 5.464528 days. We are 95% confident that the true average length of hospital stay when infection probability, percent of facilities, and x-ray ratio is 0 is between 4.3227 and 6.6063 days. The estimated value of $\beta_1$ is 0.427619 with a standard error estimate of 0.09996. Length of hospital stay is expected to increase by 0.427619 days for every 1% increase in infection probability on average. We are 95% confident that the true increase in average hospital stay for every 1% increase in infection probability is between 0.22928 and 0.62596 days. The estimated value of $\beta_2$ is 0.020565 with a standard error estimate of 0.007915. For every 1% increase in facilities provided, the average length of hospital stay increases by 0.020565 days. We are 95% confident that the true increase in length of hospital stay for every 1% increase in facilities provided is between 0.00486 and 0.03627 days. The estimated value of $\beta_3$ is 0.015667 with a corresponding standard error estimate of 0.006904. The average length of hospital stay increases by 0.015667 days for every 1 unit increase in x-ray ratio. We are 95% confident that the true increase in mean length of stay for every 1 unit increase in x-ray ratio is between 0.0019686 and 0.029366 days. In testing the overall significance of a linear model with $H_0: \beta_1=\beta_2=\beta_3=0$ and $H_a: \beta_1 \neq 0$ or $\beta_2 \neq 0$ or $\beta_3 \neq0$, we obtain an F-statistic of 22.771 and p-value of 2.716e-11[Figure 13.2]. At the $\alpha=0.05$ level, we reject $H_0$ and conclude that a linear model is appropriate for the data set. In this test, we compared the reduced model with only $\beta_0$ against the full model with all variables. In testing whether or not to include infection probability with $H_0: \beta_1=0$ and $H_a: \beta_1 \neq 0$, we obtain a t-statistic of 4.278, F-ratio of 18.301, and p-value of 4.36e-05. At the $\alpha=0.05$ level, we reject $H_0$. Infection probability is useful for predicting length of hospital stay. To test whether or not to include facility with $H_0: \beta_2=0$ and $H_a: \beta_2 \neq 0$, we obtain a t-statistic of 2.598, F-ratio of 6.7506, and p-value of 0.0108. At the $\alpha=0.05$ level, we reject $H_0$ and conclude that percent of facilities provided is useful for predicting length of hospital stay. In testing whether or not to implement x-ray ratio with $H_0: \beta_3=0$ and $H_a: \beta_3 \neq 0$, we obtain a t-statistic of 2.269, F-ratio of 5.1499, and p-value of 0.0254. As the $\alpha=0.05$ level, we reject $H_0$ and conclude that x-ray ratio should be included in the model. These numeric quantities are shown in Figure 13.1. We now test whether or not to include infection probability and facility with $H_0: \beta_1=\beta_2=0$ and $H_a: \beta_1 \neq 0$ or $\beta_2 \neq 0$. We obtain an F-statistic of 21.101 and p-value of 2.328e-08[Figure 13.3]. At the $\alpha=0.05$ level, we reject $H_0$ and conclude that both infection probability and percent of facilities provided should be included in the final model. In testing whether or not infection probability and x-ray ratio should be dropped with $H_0: \beta_1=\beta_3=0$ and $H_a: \beta_1 \neq 0$ or $\beta_3 \neq 0$, we obtain an F-ratio of 19.928 and p-value of 5.333e-08[Figure 13.4]. At the $\alpha=0.05$ level, we reject $H_0$ and conclude that infection probability and x-ray ratio should be included. Finally, we test whether or not to drop percent of facilities and x-ray ratio with $H_0: \beta_2=\beta_3=0$ and $H_a: \beta_2 \neq 0$ or $\beta_3 \neq 0$. We obtain an F-ratio of 5.344 and p-value of 0.006253[Figure 13.5]. At the $\alpha=0.05$ level, we reject $H_0$. Both percent of facilities and x-ray ratio should be included in the model. Thus, a linear model is appropriate and that infection probability, percent of facilities provided, and x-ray ratio are important in predicting the length of hospital stay.
+|       To conclude, length of hospital stay is linearly associated with infection probability, percent of facilities provided, and x-ray ratio. Through all subset selection, we calculated values such as AIC, cross validation, Mallow's CP, and adjusted $R^2$ to identify the model that best predicts length of hospital stay. When performing model diagnostics, the normality of errors assumption was violated due to the inclusion of outliers. Through studentized residuals, Cook's distance, and DFBETAS, we identified and removed the outliers. Upon performing model diagnostics again, all assumptions were satisfied. When calculating VIF values for each variable in the model, we observe that multicollinearity is not a significant issue. In conducting various general linear tests, we conclude that a linear model is appropriate for the data set in predicting length of hospital stay. Additionally, we conclude that all 3 variables, infection probability, percent of facilities provided, and x-ray ratio are useful for predicting hospital stay. A limitation of our final model is that there is a chance that multicollinearity should be addressed even though we concluded it's not a significant issue. To make our model perform better, we can include interaction terms in our final model.
+\newpage 
+
+|                                                           Plots and Tables
+|                                                               Figure 2.1: \newline
+```{r, echo=FALSE, out.width= "51%", out.height="51%", fig.align='center'}
+hospital <- read.csv("SENIC.csv")
+plot(x = hospital$infection, y = hospital$length,
+     main = "Length of Stay vs. Infection Probability(In Percent)",
+     xlab = "Infection Probability(In Percent)",
+     ylab = "Length of Stay in Hospital(In Days)")
+```
+
+|                                                               Figure 2.2: \newline
+```{r, echo=FALSE, out.width= "51%", out.height="51%", fig.align='center'}
+plot(x = hospital$facility, y = hospital$length,
+     main = "Length of Stay vs. Percent of Facilities and Services Provided",
+     xlab = "Percent of Facilities and Services Provided",
+     ylab = "Length of Stay in Hospital(In Days)")
+```
+
+|                                                               Figure 2.3: \newline
+```{r, echo=FALSE, out.width= "51%", out.height="51%", fig.align='center'}
+plot(x = hospital$Xray, y = hospital$length,
+     main = "Length of Stay vs. Routine Chest X-ray Ratio",
+     xlab = "Routine Chest X-ray Ratio",
+     ylab = "Length of Stay in Hospital(In Days)")
+```
+
+|                                                               Figure 2.4: \newline
+```{r, echo=FALSE, out.width= "53%", out.height="53%", fig.align='center'}
+library(corrplot)
+h <- cor(hospital)
+corrplot(h, method = "number")
+```
+
+|                                                               Figure 2.5: \newline
+```{r, echo=FALSE, out.width= "53%", out.height="53%", fig.align='center'}
+hist(hospital$length,
+     main = "Distribution of Length of Hospital Stay",
+     xlab = "Length of Hospital Stay in Days")
+```
+\newpage
+|                                                               Figure 2.6: \newline
+```{r, echo=FALSE, out.width= "53%", out.height="53%", fig.align='center'}
+hist(hospital$infection,
+     main = "Distribution of Infection Probability(In Percent)",
+     xlab = "Infection Probability(In Percent)")
+```
+
+|                                                               Figure 2.7: \newline
+```{r, echo=FALSE,out.width= "53%", out.height="53%", fig.align='center'}
+hist(hospital$facility,
+     main = "Distribution of Percent of Facilities and Services Provided",
+     xlab = "Percent of Facilities and Servics Provided")
+```
+
+|                                                               Figure 2.8: \newline
+```{r, echo=FALSE,out.width= "53%", out.height="53%", fig.align='center'}
+hist(hospital$Xray,
+     main = "Distribution of Routine Chest X-ray Ratio",
+     xlab = "Routine Chest X-ray Ratio")
+```
+\newpage
+|                                                               Figure 2.9: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/two_point_nine.png)
+
+|                                                               Figure 2.10: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/two_point_ten.png)
+
+|                                                               Figure 2.11: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/two_point_elev.png)
+
+|                                                               Figure 2.12: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/two_point_twel.png)
+
+|                                                               Figure 2.13: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/two_point_thirt.png)
+
+|                                                               Figure 2.14: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/two_point_fort.png)
+\newpage
+
+|                                                               Figure 2.15: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/two_point_fifteen.png)
+
+|                                                               Figure 2.16: \newline
+```{r, echo=FALSE,out.width= "53%", out.height="53%", fig.align='center'}
+boxplot(hospital$length,
+        horizontal = TRUE,
+        main = "Box Plot of Length of Hospital Stay",
+        xlab = "Length of Hospital Stay")
+```
+
+|                                                               Figure 2.17: \newline
+```{r, echo=FALSE,out.width= "53%", out.height="53%", fig.align='center'}
+boxplot(hospital$infection,
+        horizontal = TRUE,
+        main = "Box Plot of Infection Probability(In Percent)",
+        xlab = "Box Plot of Infection Probability(In Percent)")
+```
+\newpage
+
+|                                                               Figure 2.18: \newline
+```{r, echo=FALSE,out.width= "53%", out.height="53%", fig.align='center'}
+boxplot(hospital$facility,
+        horizontal = TRUE,
+        main = "Box Plot of Percent of Facilities and Services Provided",
+        xlab = "Percent of Facilities and Services Provided")
+```
+
+|                                                               Figure 2.19: \newline
+```{r, echo=FALSE,out.width= "53%", out.height="53%", fig.align='center'}
+boxplot(hospital$Xray,
+        horizontal = TRUE,
+        main = "Box Plot of Routine Chest X-ray Ratio",
+        xlab = "Routine Chest X-ray Ratio")
+```
+
+|                                                               Figure 3.1: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/three_point_one.png)
+\newpage
+
+|                                                               Figure 3.2: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/three_point_two.png)
+
+|                                                               Figure 3.3 \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/three_point_three.png)
+
+|                                                               Figure 3.4: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/three_point_four.png)
+\newpage
+
+|                                                               Figure 3.5: \newline
+```{r, echo=FALSE,out.width= "53%", out.height="53%", fig.align='center'}
+library(tidyverse)
+ggplot(hospital, aes(x = infection, y = length)) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE)
+```
+
+|                                                               Figure 3.6: \newline
+```{r, echo=FALSE,out.width= "53%", out.height="53%", fig.align='center'}
+ggplot(hospital, aes(x = facility, y = length)) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE)
+```
+\newpage
+
+|                                                               Figure 3.7: \newline
+```{r, echo=FALSE,out.width= "50%", out.height="50%", fig.align='center'}
+ggplot(hospital, aes(x = Xray, y = length)) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE)
+```
+
+|                                                               Figure 4.1: \newline
+```{r, echo=FALSE,out.width= "62%", out.height="62%", fig.align='center'}
+knitr::include_graphics("C:/Users/margi/OneDrive/Documents/sta_108/project/diag1.png")
+```
+
+|                                                               Figure 4.2: \newline
+```{r, echo=FALSE,out.width= "62%", out.height="62%", fig.align='center'}
+knitr::include_graphics("C:/Users/margi/OneDrive/Documents/sta_108/project/diag2.png")
+```
+\newpage
+
+|                                                               Figure 4.3: \newline
+```{r, echo=FALSE,out.width= "62%", out.height="62%", fig.align='center'}
+knitr::include_graphics("C:/Users/margi/OneDrive/Documents/sta_108/project/diag3.png")
+```
+
+|                                                               Figure 4.4: \newline
+```{r, echo=FALSE,out.width= "62%", out.height="62%", fig.align='center'}
+knitr::include_graphics("C:/Users/margi/OneDrive/Documents/sta_108/project/diag4.png")
+```
+
+|                                                               Figure 4.5: \newline
+```{r, echo=FALSE,out.width= "53%", out.height="53%", fig.align='center'}
+n <- 113
+reginf <- lm(length ~ infection, data = hospital)
+plot(1:n, reginf$residuals)
+```
+\newpage
+
+|                                                               Figure 4.6: \newline
+```{r, echo=FALSE,out.width= "53%", out.height="53%", fig.align='center'}
+hist(reginf$residuals)
+```
+
+|                                                               Figure 4.7: \newline
+```{r, echo=FALSE,out.width= "53%", out.height="53%", fig.align='center'}
+plot(hospital$infection, reginf$residuals^2) 
+```
+
+|                                                               Figure 4.8: \newline
+```{r, echo=FALSE,out.width= "53%", out.height="53%", fig.align='center'}
+plot(hospital$infection, abs(reginf$residuals)) 
+```
+\newpage
+
+|                                                               Figure 4.9: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/four_point_nine.png)
+
+|                                                               Figure 4.10: \newline
+```{r, echo=FALSE,out.width= "53%", out.height="53%", fig.align='center'}
+plot(hospital$facility, reginf$residuals) 
+```
+
+|                                                               Figure 4.11: \newline
+```{r, echo=FALSE,out.width= "53%", out.height="53%", fig.align='center'}
+plot(hospital$Xray, reginf$residuals) 
+```
+
+|                                                               Figure 5.1: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/five_point_one.png)
+\newpage
+
+|                                                               Figure 5.2: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/five_point_two.png)
+
+|                                                               Figure 10.1: \newline
+```{r, echo=FALSE,out.width= "53%", out.height="53%", fig.align='center'}
+pairs(~length + infection + facility + Xray, data = hospital)
+```
+
+|                                                               Figure 10.2: \newline
+```{r, echo=FALSE,out.width= "53%", out.height="53%", fig.align='center'}
+h <- cor(hospital)
+corrplot(h, method = "number")
+```
+\newpage
+|                                                               Figure 10.3: \newline
+```{r, echo=FALSE,out.width= "53%", out.height="53%", fig.align='center'}
+hist(hospital$length,
+     main = "Distribution of Length of Hospital Stay",
+     xlab = "Length of Hospital Stay in Days")
+```
+
+|                                                               Figure 10.4: \newline
+```{r, echo=FALSE,out.width= "53%", out.height="53%", fig.align='center'}
+hist(hospital$infection,
+     main = "Distribution of Infection Probability",
+     xlab = "Infection Probability In Percent")
+```
+
+|                                                               Figure 10.5: \newline
+```{r, echo=FALSE,out.width= "53%", out.height="53%", fig.align='center'}
+hist(hospital$facility,
+     main = "Distribution of Percentage of Facilities Provided",
+     xlab = "Percentage of Facilities Provided")
+```
+
+|                                                               Figure 10.6: \newline
+```{r, echo=FALSE,out.width= "53%", out.height="53%", fig.align='center'}
+hist(hospital$Xray,
+     main = "Distribution of Xray Ratio",
+     xlab = "Xray Ratio")
+```
+
+|                                                               Figure 11.1: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/11.1.png)
+
+|                                                               Figure 11.2: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/11.2.png)
+
+|                                                               Figure 11.3: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/11.3.png)
+\newpage
+
+|                                                               Figure 11.4: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/11.4.png)
+
+|                                                               Figure 11.5: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/11.5.png)
+
+|                                                               Figure 12.1: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/12.1.png)
+
+|                                                               Figure 12.2: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/12.2.png)
+\newpage
+
+|                                                               Figure 12.3: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/12.3.png)
+\newpage
+
+|                                                               Figure 12.4: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/12.4.png)
+\newpage
+
+|                                                               Figure 12.5: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/12.5.png)
+
+|                                                               Figure 12.6: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/12.6.png)
+\newpage
+
+|                                                               Figure 12.7: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/12.7.png)
+
+|                                                               Figure 12.8: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/12.8.png)
+\newpage
+
+|                                                               Figure 12.9: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/12.9.png)
+
+|                                                               Figure 12.10: \newline
+```{r, echo=FALSE,out.width= "62%", out.height="62%", fig.align='center'}
+knitr::include_graphics("C:/Users/margi/OneDrive/Documents/sta_108/project/12.10.png")
+```
+
+|                                                               Figure 12.11: \newline
+```{r, echo=FALSE,out.width= "62%", out.height="62%", fig.align='center'}
+knitr::include_graphics("C:/Users/margi/OneDrive/Documents/sta_108/project/12.11.png")
+```
+\newpage
+
+|                                                               Figure 12.12: \newline
+```{r, echo=FALSE,out.width= "62%", out.height="62%", fig.align='center'}
+knitr::include_graphics("C:/Users/margi/OneDrive/Documents/sta_108/project/12.12.png")
+```
+
+|                                                               Figure 12.13: \newline
+```{r, echo=FALSE,out.width= "62%", out.height="62%", fig.align='center'}
+knitr::include_graphics("C:/Users/margi/OneDrive/Documents/sta_108/project/12.13.png")
+```
+
+|                                                               Figure 12.14: \newline
+```{r, echo=FALSE,out.width= "53%", out.height="53%", fig.align='center'}
+regfull <- lm(length ~ infection + facility + Xray, data = hospital)
+plot(hospital$infection, regfull$residuals)
+```
+\newpage
+|                                                               Figure 12.15: \newline
+```{r, echo=FALSE,out.width= "53%", out.height="53%", fig.align='center'}
+plot(hospital$facility, regfull$residuals)
+```
+
+|                                                               Figure 12.16: \newline
+```{r, echo=FALSE,out.width= "53%", out.height="53%", fig.align='center'}
+plot(hospital$Xray, regfull$residuals)
+```
+
+|                                                               Figure 12.17: \newline
+```{r, echo=FALSE,out.width= "53%", out.height="53%", fig.align='center'}
+plot(1:nrow(hospital), regfull$residuals)
+```
+
+|                                                               Figure 12.18: \newline
+```{r, echo=FALSE,out.width= "53%", out.height="53%", fig.align='center'}
+hist(regfull$residuals)
+```
+
+|                                                               Figure 12.19: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/12.19.png)
+
+|                                                               Figure 12.20: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/12.20.png)
+\newpage
+
+|                                                               Figure 12.21: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/12.21.png)
+
+|                                                               Figure 12.22: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/12.22.png)
+\newpage
+
+|                                                               Figure 12.23: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/12.23.png)
+
+|                                                               Figure 12.24: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/12.24.png)
+\newpage
+
+|                                                               Figure 12.25: \newline
+```{r, echo=FALSE,out.width= "53%", out.height="53%", fig.align='center'}
+hospital_clean <- hospital[-c(1,4,26,33,47,81,83,104,106,112),]
+regfull_clean <- lm(length ~ infection + facility + Xray, data = hospital_clean)
+plot(hospital_clean$infection, regfull_clean$residuals)
+```
+
+|                                                               Figure 12.26: \newline
+```{r, echo=FALSE,out.width= "53%", out.height="53%", fig.align='center'}
+plot(hospital_clean$facility, regfull_clean$residuals)
+```
+
+|                                                               Figure 12.27: \newline
+```{r, echo=FALSE,out.width= "53%", out.height="53%", fig.align='center'}
+plot(hospital_clean$Xray, regfull_clean$residuals)
+```
+\newpage
+|                                                               Figure 12.28: \newline
+```{r, echo=FALSE,out.width= "53%", out.height="53%", fig.align='center'}
+hist(regfull_clean$residuals)
+```
+
+|                                                               Figure 12.29: \newline
+```{r, echo=FALSE,out.width= "53%", out.height="53%", fig.align='center'}
+plot(1:nrow(hospital_clean), regfull_clean$residuals)
+```
+
+|                                                               Figure 12.30: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/12.30.png)
+
+|                                                               Figure 12.31: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/12.31.png)
+\newpage
+
+|                                                               Figure 13.1: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/13.1.png)
+
+|                                                               Figure 13.2: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/13.2.png)
+
+|                                                               Figure 13.3: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/13.3.png)
+
+|                                                               Figure 13.4: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/13.4.png)
+
+|                                                               Figure 13.5: \newline
+![](C:/Users/margi/OneDrive/Documents/sta_108/project/13.5.png)
+\newpage
+
+|                                                               Code Appendix: \newline
+Summary Plot of Hospital Stay vs. Infection Probability:
+
+|       hospital <- read.csv("SENIC.csv")
+|       plot(x = hospital\$infection, y = hospital$length,
+|            main = "Length of Stay vs. Infection Probability(In Percent)",
+|            xlab = "Infection Probability(In Percent)",
+|            ylab = "Length of Stay in Hospital(In Days)")
+
+Summary Plot of Hospital Stay vs Facility:
+
+|       plot(x = hospital\$facility, y = hospital$length,
+|            main = "Length of Stay vs. Percent of Facilities and Services Provided",
+|            xlab = "Percent of Facilities and Services Provided",
+|            ylab = "Length of Stay in Hospital(In Days)")
+
+Summary Plot of Hospital Stay vs X-ray:
+
+|       plot(x = hospital\$Xray, y = hospital$length,
+|            main = "Length of Stay vs. Routine Chest X-ray Ratio",
+|            xlab = "Routine Chest X-ray Ratio",
+|            ylab = "Length of Stay in Hospital(In Days)")
+
+Correlation Plot Between Hospital Stay, Infection Probability, Facility, and X-ray:
+
+|       library(corrplot)
+|       h <- cor(hospital)
+|       corrplot(h, method = "number")
+
+Histogram of Rsponse Variable: Length of Hospital Stay:
+
+|       hist(hospital$length,
+|            main = "Distribution of Length of Hospital Stay",
+|            xlab = "Length of Hospital Stay in Days")
+
+Histogram of Explanatory variable: Infection Probability(in Percent):
+
+|       hist(hospital$infection,
+|            main = "Distribution of Infection Probability(In Percent)",
+|            xlab = "Infection Probability(In Percent)")
+
+Histogram of Explanatory Variable: Percent of Facilities and Services Provided:
+
+|       hist(hospital$facility,
+|            main = "Distribution of Percent of Facilities and Services Provided",
+|            xlab = "Percent of Facilities and Servics Provided")
+
+Histogram of Explanatory Variable: Routine Chest X-ray Ratio:
+
+|       hist(hospital$Xray,
+|            main = "Distribution of Routine Chest X-ray Ratio",
+|            xlab = "Routine Chest X-ray Ratio")
+
+5 number summary: Length of Stay(In Days):
+
+|       summary(hospital$length)
+
+5 number summary: Infection Probability:
+
+|       summary(hospital$infection)
+
+5 number summary: Percent of Facilities and Services Provided:
+
+|       summary(hospital$facility)
+
+5 number summary: Routine Chest X-ray Ratio:
+
+|       summary(hospital$Xray)
+
+Correlation Between Length of Stay and Infection Probability:
+
+|       cor(x = hospital\$infection, y = hospital$length, method = "pearson")
+
+Correlation Between Length of Stay and Percent of Facilities and Services Provided:
+
+|       cor(x = hospital\$facility, y = hospital$length, method = "pearson")
+
+Correlation Between Length of Stay and Routine Chest X-ray Ratio:
+
+|       cor(x = hospital\$Xray, y = hospital$length, method = "pearson")
+
+Box Plot of Response variable: Length of Hospital Stay:
+
+|       boxplot(hospital$length,
+|               horizontal = TRUE,
+|               main = "Box Plot of Length of Hospital Stay",
+|               xlab = "Length of Hospital Stay")
+
+Box Plot of Infection Probability(In Percent):
+
+|       boxplot(hospital$infection,
+|               horizontal = TRUE,
+|               main = "Box Plot of Infection Probability(In Percent)",
+|               xlab = "Box Plot of Infection Probability(In Percent)")
+
+Box Plot of Percent of Facilities and Services Provided:
+
+|       boxplot(hospital$facility,
+|               horizontal = TRUE,
+|               main = "Box Plot of Percent of Facilities and Services Provided",
+|               xlab = "Percent of Facilities and Services Provided")
+
+Box Plot of Routine Chest X-ray Ratio:
+
+|       boxplot(hospital$Xray,
+|               horizontal = TRUE,
+|               main = "Box Plot of Routine Chest X-ray Ratio",
+|               xlab = "Routine Chest X-ray Ratio")
+
+Identifying the Outlier Range for Length of Hospital Stay:
+
+|       IQR <- IQR(hospital$length)
+|       Q1 <- quantile(hospital$length, prob = 0.25)
+|       Q3 <- quantile(hospital$length, prob = 0.75)
+|       lowrange <- Q1 - 1.5*IQR
+|       uprange <- Q3 + 1.5*IQR
+|       c(lowrange, uprange)
+
+Identifying the Outliers in Length of Hospital Stay:
+
+|       library(tidyverse)
+|       hosp <- hospital %>%
+|         filter(length < lowrange | length > uprange) %>%
+|         select(length)
+|       hosp
+\newpage
+Identifying the Outlier Range for Infection Probability:
+
+|       IQR <- IQR(hospital$infection)
+|       Q1 <- quantile(hospital$infection, prob = 0.25)
+|       Q3 <- quantile(hospital$infection, prob = 0.75)
+|       lowrange <- Q1 - 1.5*IQR
+|       uprange <- Q3 + 1.5*IQR
+|       c(lowrange, uprange)
+
+Identifying the Outliers for Infection Probability:
+
+|       hospinfection <- hospital %>%
+|         filter(infection < lowrange | infection > uprange) %>%
+|         select(infection)
+|       hospinfection
+
+Identifying the Outlier Range for X-ray Ratio:
+
+|       IQR <- IQR(hospital$Xray)
+|       Q1 <- quantile(hospital$Xray, prob = 0.25)
+|       Q3 <- quantile(hospital$Xray, prob = 0.75)
+|       lowrange <- Q1 - 1.5*IQR
+|       uprange <- Q3 + 1.5*IQR
+|       c(lowrange, uprange)
+
+Identifying the Outliers for X-ray Ratio:
+
+|       hospxray <- hospital %>%
+|         filter(Xray < lowrange | Xray > uprange) %>%
+|         select(Xray)
+|       hospxray
+
+Regressing Length of Hospital Stay on Infection Probability:
+
+|       reginf <- lm(length ~ infection, data = hospital)
+|       summary(reginf)
+
+Plotting the Fitted Regression Model Onto the Scatterplot:
+
+|       ggplot(hospital, aes(x = infection, y = length)) +
+|         geom_point() +
+|         geom_smooth(method = "lm", se = FALSE)
+
+Regressing Lenght of Hospital Stay on Percent of Facilities and Services Provided:
+
+|       regfac <- lm(length ~ facility, data = hospital)
+|       summary(regfac)
+
+Plotting the Fitted Regression Model Onto the Scatterplot:
+
+|       ggplot(hospital, aes(x = facility, y = length)) +
+|         geom_point() +
+|         geom_smooth(method = "lm", se = FALSE)
+
+Regressing Length of Hospital Stay on Routine Chest X-ray Ratio:
+
+|       regxray <- lm(length ~ Xray, data = hospital)
+|       summary(regxray)
+
+Plotting the Fitted Regression Model Onto the Scatterplot:
+
+|       ggplot(hospital, aes(x = Xray, y = length)) +
+|         geom_point() +
+|         geom_smooth(method = "lm", se = FALSE)
+\newpage
+Estimation of $\sigma^2$ When Using Infection Probability as Predictor:
+
+|       n <- nrow(hospital)
+|       sig_square_inf <- sum((reginf$residuals)^2)/(n-2)
+|       sig_square_inf
+
+Estimation of $\sigma^2$ When Using Percent of Facilities Provided as Predictor:
+
+|       sig_square_fac <- sum((regfac$residuals)^2)/(n-2)
+|       sig_square_fac
+
+Estimation of $\sigma^2$ When Using X-ray Ratio as Predictor:
+
+|       sig_square_xray <- sum((regxray$residuals)^2)/(n-2)
+|       sig_square_xray
+
+Diagnostic Plots Using Infection Probability As the Predictor Variable:
+
+|       plot(reginf)
+
+Time Sequence Plot to Identify If the Errors Are Independent:
+
+|       plot(1:n, reginf$residuals)
+
+Histogram of Residuals to Test Normality:
+
+|       hist(reginf$residuals)
+
+Plotting the Squared Residuals Against Infection Probability:
+
+|       plot(hospital\$infection, reginf$residuals) 
+
+Plotting Absolute Residuals Against Infection Probability:
+
+|       plot(hospital\$infection, abs(reginf$residuals)) 
+
+Breusch Pagan Test for Constancy of Variance:
+
+|       install.packages("lmtest")
+|       library(lmtest)
+|       bptest(reginf)
+
+Plotting Residuals Using Infection Probability as Predictor Against Percent of Facilities provided:
+
+|       plot(hospital\$facility, reginf$residuals)
+
+Plotting Residuals Using Infection Probability as Predictor Against X-ray Ratio:
+
+|       plot(hospital\$Xray, reginf$residuals)
+
+Reporting the Fitted Linear Regression Model Using Infection Probability as the Predictor Variable:
+
+|       summary(reginf)
+
+Calculating the p-value for $\beta_0$:
+
+|       beta0_t = 12.156
+|       pval <- 2*pt(12.156,n-2,lower.tail=FALSE)
+|       pval
+
+95% Confidence Interval for $\beta_1$(Average Change in Length of Hospital Stay Per 1 Percentage Point In Infection Probability):
+
+|       beta1 <- 0.7604
+|       beta1_stan_dev <- 0.1144
+|       t_crit <- qt(0.975, n-2, lower.tail = TRUE)
+|       lowbound <- beta1 - t_crit*beta1_stan_dev
+|       uppbound <- beta1 + t_crit*beta1_stan_dev
+|       c(lowbound, uppbound)
+\newpage
+
+95% Confidence Interval for $\beta_0$(Average Length of Hospital Stay When Infection Probability is 0%):
+
+|       beta0 <- 6.3368
+|       beta0_stan_dev <- 0.5213
+|       t_crit <- qt(0.975, n-2, lower.tail = TRUE)
+|       lowbound <- beta0 - t_crit*beta0_stan_dev
+|       uppbound <- beta0 + t_crit*beta0_stan_dev
+|       c(lowbound, uppbound)
+
+95% Confidence Interval for E{Y|X = 5.6}: The Mean Length of Hospital Stay When Infection Probability is 5.6%:
+
+|       sig_square_inf <- sum((reginf$residuals)^2)/(n-2)
+|       sum_xj <- sum((hospital\$infection - mean(hospital$infection))^2)
+|       x <- 5.6
+|       xbar <- mean(hospital$infection)
+|       y_hat <- beta0 + beta1*x
+|       y_hat_sd <- sqrt(sig_square_inf*((1/n)+((x-xbar)^2)/sum_xj))
+|       t_crit <- qt(0.975, n-2, lower.tail = TRUE)
+|       lowbound <- y_hat - t_crit*y_hat_sd
+|       uppbound <- y_hat + t_crit*y_hat_sd
+|       c(lowbound, uppbound)
+
+95% Confidence Interval for The Length of Hospital Stay When Infection Probability is 5.6%:
+
+|       t_crit <- qt(0.975, n-2, lower.tail = TRUE)
+|       y_star_sd <- sqrt(sig_square_inf*(1+(1/n)+((x-xbar)^2)/sum_xj))
+|       y_star_sd
+|       lowbound <- y_hat - t_crit*y_star_sd
+|       uppbound <- y_hat + t_crit*y_star_sd
+|       c(lowbound, uppbound)
+
+t-statistic, p-value for two-sided hypothesis test on $\beta_1$, and $R^2$ value when Infection Probability is the Predictor:
+
+|       summary(reginf)
+
+F- static and P-value for ANOVA Goodness of Fit Test when Infection Probability is the Predictor:
+
+|       anova(reginf)
+
+Calculating the square root of MSE:
+
+|       s <- sqrt((sum(reginf$residuals^2))/(n-2))
+|       s
+
+Predicting The Average Length of Patient Stay In a Hospital with Infection Probability of 3.7%:
+
+|       beta0 <- 6.3368
+|       beta1 <- 0.7604
+|       x <- 3.7
+|       y_hat <- beta0 + beta1*x
+|       y_hat
+
+Scatter plot Matrix Between Length of Hospital Stay, Infection Probability, Percent of Facilities, and X-ray Ratio:
+
+|       hospital <- read.csv("SENIC.csv")
+|       pairs(~length + infection + facility + Xray, data = hospital)
+\newpage
+
+Correlation Plot Beween Variables in SENIC Data Set:
+
+|       library(corrplot)
+|       h <- cor(hospital)
+|       corrplot(h, method = "number")
+
+Histogram of Length of Hospital Stay:
+
+|       hist(hospital$length,
+|            main = "Distribution of Length of Hospital Stay",
+|            xlab = "Length of Hospital Stay in Days")
+
+Histogram of Infection Probability:
+
+|       hist(hospital$infection,
+|            main = "Distribution of Infection Probability",
+|            xlab = "Infection Probability In Percent")
+
+Histogram of Facilities Provided:
+
+|       hist(hospital$facility,
+|            main = "Distribution of Percentage of Facilities Provided",
+|            xlab = "Percentage of Facilities Provided")
+
+Histogram of Xray Ratio:
+
+|       hist(hospital$Xray,
+|            main = "Distribution of Xray Ratio",
+|            xlab = "Xray Ratio")
+
+Finding Adjusted $R^2$ of Reduced Model With Only $\beta_0$ (Y~ 1):
+
+|       mod1 <- lm(length ~ 1, data = hospital)
+|       summary(mod1)
+
+Adjusted $R^2$ of Model With Only Infection Probability As Predictor:
+
+|       mod2 <- lm(length ~ infection, data = hospital)
+|       summary(mod2)
+
+Adjusted $R^2$ of Model With Only Percent of Facilities Provided As Predictor:
+
+|       mod3 <- lm(length ~ facility, data = hospital)
+|       summary(mod3)
+
+Adjusted $R^2$ of Model With Only X-ray Ratio As Predictor:
+
+|       mod4 <- lm(length ~ Xray, data = hospital)
+|       summary(mod4)
+
+Adjusted $R^2$ of Model With Infection Probability and Percent of Facilities Provided as Predictors:
+
+|       mod5 <- lm(length ~ infection + facility, data = hospital)
+|       summary(mod5)
+
+Adjusted $R^2$ of Model With Infection Probability and X-ray Ratio as Predictors:
+
+|       mod6 <- lm(length ~ infection + Xray, data = hospital)
+|       summary(mod6)
+
+Adjusted $R^2$ of Model With Percent of Facilities Provided and X-ray Ratio as Predictors:
+
+|       mod7 <- lm(length ~ facility + Xray, data = hospital)
+|       summary(mod7)
+\newpage
+
+Adjusted $R^2$ of Model With Infection Probability, Percent of Facilities Provided, and X-ray Ratio as Predictors:
+
+|       mod8 <- lm(length ~ infection + facility + Xray, data = hospital)
+|       summary(mod8)
+
+AIC of Reduced Model With Only $\beta_0$ (Y~ 1):
+
+|       AIC(mod1)
+
+AIC of Model with Only Infection Probability as Predictor:
+
+|       AIC(mod2)
+
+AIC of Model With Only Percent of Facilities Provided as Predictor:
+
+|       AIC(mod3)
+
+AIC of Model With Only X-ray Ratio as Predictor:
+
+|       AIC(mod4)
+
+AIC of Model With Infection Probability and Percent of Facilities Provided as Predictors:
+
+|       AIC(mod5)
+
+AIC of Model With Infection Probability and X-ray Ratio as Predictors:
+
+|       AIC(mod6)
+
+AIC of Model With X-ray Ratio and Percent of Facilities Provided as Predictors:
+
+|       AIC(mod7)
+
+AIC of Model With Infection Probability, Percent of Facilities Provided, and X-ray Ratio as Predictors:
+
+|       AIC(mod8)
+
+CV Criterion of Reduced Model With Only $\beta_0$ (Y~ 1):
+
+|       install.packages("boot")
+|       library(boot)
+|       mod1_cv <- glm(length ~ 1, data = hospital)
+|       cv_1 <- cv.glm(hospital, mod1_cv)
+|       cv_1$delta
+
+CV Criterion of Model with Only Infection Probability as Predictor:
+
+|       mod2_cv <- glm(length ~ infection, data = hospital)
+|       cv_2 <- cv.glm(hospital, mod2_cv)
+|       cv_2$delta
+
+CV Criterion of Model With Only Percent of Facilities Provided as Predictor:
+
+|       mod3_cv <- glm(length ~ facility, data = hospital)
+|       cv_3 <- cv.glm(hospital, mod3_cv)
+|       cv_3$delta
+
+CV Criterion of Model With Only X-ray Ratio as Predictor:
+
+|       mod4_cv <- glm(length ~ Xray, data = hospital)
+|       cv_4 <- cv.glm(hospital, mod4_cv)
+|       cv_4$delta
+
+CV Criterion of Model With Infection Probability and Percent of Facilities Provided as Predictors:
+
+|       mod5_cv <- glm(length ~ infection + facility, data = hospital)
+|       cv_5 <- cv.glm(hospital, mod5_cv)
+|       cv_5$delta
+
+CV Criterion of Model With Infection Probability and X-ray Ratio as Predictors:
+
+|       mod6_cv <- glm(length ~ infection + Xray, data = hospital)
+|       cv_6 <- cv.glm(hospital, mod6_cv)
+|       cv_6$delta
+
+CV Criterion of Model With X-ray Ratio and Percent of Facilities Provided as Predictors:
+
+|       mod7_cv <- glm(length ~ facility + Xray, data = hospital)
+|       cv_7 <- cv.glm(hospital, mod7_cv)
+|       cv_7$delta
+
+CV Criterion of Model With Infection Probability, Percent of Facilities Provided, and X-ray Ratio as Predictors:
+
+|       mod8_cv <- glm(length ~ infection + facility + Xray, data = hospital)
+|       cv_8 <- cv.glm(hospital, mod8_cv)
+|       cv_8$delta
+
+Mallow's CP for Reduced Model With Only $\beta_0$ (Y~1):
+
+|       install.packages("olsrr")  
+|       library(olsrr)
+|       fullmodel <- lm(length ~ infection + facility + Xray, data = hospital)
+|       cp_mod1 <- ols_mallows_cp(mod1, fullmodel)
+|       cp_mod1
+
+Mallow's CP for Model With Only Infection Probability As Predictor:
+
+|       cp_mod2 <- ols_mallows_cp(mod2, fullmodel)
+|       cp_mod2
+
+Mallow's CP for Model With Only Percent of Facilities Provided As Predictor:
+
+|       cp_mod3 <- ols_mallows_cp(mod3, fullmodel)
+|       cp_mod3
+
+Mallow's CP for Model With Only Xray Ratio As Predictor:
+
+|       cp_mod4 <- ols_mallows_cp(mod4, fullmodel)
+|       cp_mod4
+
+Mallow's CP for Model With Infection Probability and Percent of Facilities Provided As Predictor:
+
+|       cp_mod5 <- ols_mallows_cp(mod5, fullmodel)
+|       cp_mod5
+
+Mallow's CP for Model With Infection Probability and Xray Ratio As Predictor:
+
+|       cp_mod6 <- ols_mallows_cp(mod6, fullmodel)
+|       cp_mod6
+
+Mallow's CP for Model With Percent of Facilities Provided and Xray Ratio As Predictor:
+
+|       cp_mod7 <- ols_mallows_cp(mod7, fullmodel)
+|       cp_mod7
+
+Mallow's CP for Model With Infection Probability, Percent of Facilities Provided, and Xray Ratio As Predictor:
+
+|       cp_mod8 <- ols_mallows_cp(mod8, fullmodel)
+|       cp_mod8
+\newpage
+
+Calculating Studentized Residuals, Threshold, and Identifying Outliers In Length of Hospital Stay:
+
+|       library(MASS)
+|       regfull <- lm(length ~ infection + facility + Xray, data = hospital)
+|       stud_res <- studres(regfull)
+|       hospital1 <- cbind(hospital, abs(stud_res))
+|       alpha <- 0.05
+|       stud_thresh <- qt(1-(0.05/(2*nrow(hospital))), nrow(hospital)-4)
+|       stud_outliers <- hospital1 %>%
+|         filter(abs(stud_res) > stud_thresh)
+|       stud_outliers
+
+Calculating Cook's Distance, Threshold based on F(0.5, 4, 109), and Identifying High Leverage Points:
+
+|       cooksd <- cooks.distance(regfull)
+|       hospital1 <- cbind(hospital1, cooksd)
+|       cook_thresh <- qf(0.5, 4, nrow(hospital)-4)
+|       cook_outlier <- hospital1 %>%
+|         filter(cooksd > cook_thresh)
+|       cook_outlier
+
+Calculating Cook's Distance, Threshold based on 4/113, and Identifying High Leverage Points:
+
+|       cook_outlier <- hospital1 %>%
+|         filter(cooksd > (4/nrow(hospital1)))
+|       cook_outlier
+
+Calculating DFBETA, Threshold, and Identifying Outliers:
+
+|       dfbetas <- data.frame(dfbetas(regfull))
+|       df_thresh <- 2/(sqrt(nrow(hospital)))
+|       dfbetas_outliers <- dfbetas %>%
+|         filter(abs(X.Intercept.)>df_thresh|abs(infection)>df_thresh|abs(facility)>df_thresh|abs(Xray)>|df_thresh)
+|       dfbetas_outliers
+
+Plot of the DFBETAS:
+
+|       ols_plot_dfbetas(regfull)
+
+Plot of Cook's Distance:
+
+|       ols_plot_cooksd_chart(regfull)
+
+Plot of Studentized Residuals:
+
+|       ols_plot_resid_stud(regfull)
+
+Identifying High Leverage Points Through Hat Values:
+
+|       hatval <- hatvalues(regfull)
+|       hospital2 <- cbind(hospital,hatval)
+|       p <- 4
+|       n <- nrow(hospital)
+|       hl_thresh <- (2*p)/n
+|       hospital_hl <- hospital2 %>%
+|         filter(hatval > hl_thresh)
+|       hospital_hl
+|       hl_thresh
+\newpage
+
+Identifying High Leverage Points Through Difference of Fitted Values:
+
+|       dffit <- dffits(regfull)
+|       hospital3 <- cbind(hospital, dffit)
+|       hospital_dffit <- hospital3 %>%
+|         filter(dffit > 1)
+|       hospital_dffit
+
+Diagnostic Plots Before Removing Outliers or High Leverage Points:
+
+|       plot(regfull)
+
+Plotting Residuals Against Infection Probability:
+
+|       plot(hospital\$infection, regfull$residuals)
+
+Plotting Residuals Against Percent of Facilities Provided:
+
+|       plot(hospital\$facility, regfull$residuals)
+
+Plotting Residuals Against X-ray Ratio:
+
+|       plot(hospital\$Xray, regfull$residuals)
+
+Plotting Residuals Against Time (Time Sequence Plot):
+
+|       plot(1:nrow(hospital), regfull$residuals)
+
+Histogram of the Residuals:
+
+|       hist(regfull$residuals)
+
+Breusch-Pagan Test for Constancy of Variance:
+
+|       install.packages("lmtest")
+|       library(lmtest)
+|       bptest(regfull)
+
+Filtering Data Set To Remove Outliers and Influential Points:
+
+|       hospital_clean <- hospital[-c(1,4,26,33,47,81,83,104,106,112),]
+|       regfull_clean <- lm(length ~ infection + facility + Xray, data = hospital_clean)
+
+Diagnostic Plots After Removing Outliers:
+
+|       plot(regfull_clean)
+
+Plotting New Residuals Against Infection Probability:
+
+|       plot(hospital_clean\$infection, regfull_clean$residuals)
+
+Plotting New Residuals Against Percent of Facilities Provided:
+
+|       plot(hospital_clean\$facility, regfull_clean$residuals)
+
+Plotting New Residuals Against X-ray Ratio:
+
+|       plot(hospital_clean\$Xray, regfull_clean$residuals)
+
+Histogram of New Residuals:
+
+|       hist(regfull_clean$residuals)
+
+Plotting New Residuals Against Time (Time Sequence):
+
+|       plot(1:nrow(hospital_clean), regfull_clean$residuals)
+
+Breusch Pagan Test For Constancy of Variance:
+
+|       bptest(regfull_clean)
+
+Testing For Multicollinearity Through VIF:
+
+|       library(car)
+|       vif(regfull_clean)
+
+Reporting the Final Multiple Linear Regression Model Using All 3 Predictor Variables:
+
+|       regfull_clean <- lm(length ~ infection + facility + Xray, data = hospital_clean)
+|       summary(regfull_clean)
+
+95% Confidence Interval for $\beta_0$:
+
+|       beta0 <- 5.464528
+|       sd0 <- 0.575439
+|       alpha <- 0.05
+|       n <- nrow(hospital_clean)
+|       p <- 4
+|       t_crit <- qt(1-(alpha/2), n-p, lower.tail = TRUE)
+|       lowbound <- beta0 - t_crit*sd0
+|       uppbound <- beta0 + t_crit*sd0
+|       c(lowbound, uppbound)
+
+95% Confidence Interval for $\beta_1$:
+
+|       beta1 <- 0.427619
+|       sd1 <- 0.099958
+|       alpha <- 0.05
+|       p <- 4
+|       n <- nrow(hospital_clean)
+|       t_crit <- qt(1-(alpha/2), n-p, lower.tail = TRUE)
+|       lowbound <- beta1 - t_crit*sd1
+|       uppbound <- beta1 + t_crit*sd1
+|       c(lowbound, uppbound)
+
+95% Confidence Interval for $\beta_2$:
+
+|       beta2 <- 0.020565
+|       sd2 <- 0.007915
+|       alpha <- 0.05
+|       n <- nrow(hospital_clean)
+|       p <- 4
+|       t_crit <- qt(1-(alpha/2), n-p, lower.tail = TRUE)
+|       lowbound <- beta2 - t_crit*sd2
+|       uppbound <- beta2 + t_crit*sd2
+|       c(lowbound, uppbound)
+
+95% Confidence Interval for $\beta_3$:
+
+|       beta2 <- 0.015667
+|       sd2 <- 0.006904
+|       alpha <- 0.05
+|       n <- nrow(hospital_clean)
+|       p <- 4
+|       t_crit <- qt(1-(alpha/2), n-p, lower.tail = TRUE)
+|       lowbound <- beta2 - t_crit*sd2
+|       uppbound <- beta2 + t_crit*sd2
+|       c(lowbound, uppbound)
+\newpage
+
+F Test for Overall Significance of Linear Regression Model (If Linear Model is Appropriate):
+
+|       red <- lm(length ~ 1, data = hospital_clean)
+|       anova(red, regfull_clean)
+
+F test for Usefulness of Infection Probability ($\beta_1$):
+
+|       red <- lm(length ~ facility + Xray, data = hospital_clean)
+|       anova(red, regfull_clean)
+
+F test for Usefulness of Percent of Facilities Provided ($\beta_2$):
+
+|       red <- lm(length ~ infection + Xray, data = hospital_clean)
+|       anova(red, regfull_clean)
+
+F test for Usefulness of X-ray Ratio ($\beta_3$):
+
+|       red <- lm(length ~ infection + facility, data = hospital_clean)
+|       anova(red, regfull_clean)
+
+F test for Usefulness of Infection Probability and Percent of Facilities Provided ($\beta_1$ and $\beta_2$):
+
+|       red <- lm(length ~ Xray, data = hospital_clean)
+|       anova(red, regfull_clean)
+
+F test for Usefulness of Infection Probability and X-ray Ratio ($\beta_1$ and $\beta_3$):
+
+|       red <- lm(length ~ facility, data = hospital_clean)
+|       anova(red, regfull_clean)
+
+F test for Usefulness of Percent of Facilities Provided and X-ray Ratio ($\beta_2$ and $\beta_3$):
+
+|       red <- lm(length ~ infection, data = hospital_clean)
+|       anova(red, regfull_clean)
+
+Calculating the Standard Deviations for Each $\beta$:
+
+|       sqrt(vcov(regfull_clean))
+
+Estimating the Standard Error of the Multiple Linear Regression Model:
+
+|       X <- cbind(1, hospital_clean\$infection, hospital_clean\$facility, hospital_clean$Xray)
+|       Y <- cbind(hospital_clean$length)
+|       XtX <- t(X)%*%X
+|       XtXinv <- solve(XtX)
+|       H <- X%$*$%XtXinv%$*$%t(X)
+|       I <- diag(nrow = nrow(hospital_clean))
+|       SSE <- t(Y)%$*$%(I-H)%$*$%Y
+|       MSE <- SSE/(nrow(hospital_clean)-4)
+|       stand_err <- sqrt(MSE)
+|       stand_err
